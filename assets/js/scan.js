@@ -15,15 +15,15 @@ function paint(j){
   $("#res").classList.add("on"); $("#who").textContent = N.short(j.addr, 6);
   const L = $("#lvl"); L.textContent = j.level; L.className = "lvl " + j.level.replace(" ", "-"); $("#why").textContent = WHY[j.level] || "—";
   N.countTo($("#sc"), j.score, v => Math.round(v)); $("#arc").setAttribute("stroke-dasharray", (j.score / 100 * 326.7).toFixed(1) + " 400"); $("#arc").style.transition = "stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)";
-  N.countTo($("#c1"), j.total, N.usd); $("#c2").textContent = N.sol(j.sol, 2); $("#c2s").textContent = j.solUsd != null ? N.usd(j.solUsd) : "—";
-  $("#c3").textContent = N.num(j.bagCount, 0); $("#c3s").textContent = j.pricedCount + " with a price";
+  N.countTo($("#c1"), j.total, N.usd); if (j.bagsBlind) $("#c1").parentNode.querySelector(".sub").textContent = "sol only"; $("#c2").textContent = N.sol(j.sol, 2); $("#c2s").textContent = j.solUsd != null ? N.usd(j.solUsd) : "—";
+  $("#c3").textContent = j.bagsBlind ? "—" : N.num(j.bagCount, 0); $("#c3s").textContent = j.bagsBlind ? "can't read coins right now" : j.pricedCount + " with a price";
   $("#c4").textContent = j.biggest ? (j.biggest.sym || "?") : "—"; $("#c4s").textContent = j.biggest ? N.usd(j.biggest.usd) + (j.biggest.share != null ? " · " + Math.round(j.biggest.share * 100) + "% of it" : "") : "—";
   $("#c5").textContent = N.num(j.activity.d1, 0); $("#c6").textContent = N.num(j.activity.d7, 0) + (j.activity.more && j.activity.d7 >= j.activity.seen ? "+" : ""); $("#c6s").textContent = j.activity.more ? "1000+ in history" : j.activity.seen + " in history";
   $("#c7").textContent = j.firstSeen ? N.age(j.firstSeen) : "—"; $("#c7s").textContent = j.firstSeen ? new Date(j.firstSeen).toISOString().slice(0, 10) : (j.activity.more ? "too much history to reach" : "—");
   $("#c8").innerHTML = j.funder ? '<a href="' + N.scan("account", j.funder) + '" target="_blank" rel="noopener" style="text-decoration:none">' + N.short(j.funder, 4) + "</a>" : "—"; $("#c8s").textContent = j.funder ? "linked to you, on chain" : (j.activity.more ? "too much history to reach" : "who paid for it first");
   $("#bags").innerHTML = j.bags.length ? j.bags.map(b => { const nm = b.sym || N.short(b.mint, 4); const im = b.img ? '<img class="bagimg" src="' + N.esc(b.img) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span class="bagimg" style="display:inline-block"></span>';
       return "<tr><td>" + im + (b.url ? '<a href="' + N.esc(b.url) + '" target="_blank" rel="noopener">' + N.esc(nm) + "</a>" : N.esc(nm)) + (b.name && b.name !== b.sym ? ' <span class="dim">' + N.esc(b.name).slice(0, 22) + "</span>" : "") + '</td><td class="r">' + N.big(b.amount) + '</td><td class="r">' + N.usd(b.usd) + '</td><td class="r hide-s"><span class="ct">sealed</span></td></tr>'; }).join("")
-    : '<tr><td colspan="4"><div class="empty">no coins in this wallet right now.</div></td></tr>';
+    : '<tr><td colspan="4"><div class="empty">' + (j.bagsBlind ? "can't read this wallet's coins right now. SOL, moves and funder above are live." : "no coins in this wallet right now.") + "</div></td></tr>";
 }
 // the share card: drawn from the real scan, saved as a png
 async function card(){ if (!cur) return; await document.fonts.ready; const j = cur, c = document.createElement("canvas"); c.width = 1200; c.height = 630; const x = c.getContext("2d");
@@ -34,7 +34,7 @@ async function card(){ if (!cur) return; await document.fonts.ready; const j = c
   x.fillStyle = "#8d8aa0"; x.font = "500 20px MO, monospace"; x.fillText("NOXA · THE FLOODLIGHT · " + N.short(j.addr, 6), 70, 92);
   x.fillStyle = "#fff"; x.font = "800 118px MS, sans-serif"; x.fillText(j.level, 64, 238);
   x.font = "700 30px MO, monospace"; x.fillStyle = "#c9c3ff"; x.fillText(j.score + "/100 lit", 70, 296);
-  const st = [["on show", N.usd(j.total)], ["bags", String(j.bagCount)], ["moves 7d", String(j.activity.d7)], ["first funder", j.funder ? "on show" : "—"]];
+  const st = [["on show", N.usd(j.total)], ["bags", j.bagsBlind ? "—" : String(j.bagCount)], ["moves 7d", String(j.activity.d7)], ["first funder", j.funder ? "on show" : "—"]];
   st.forEach(([k, v], i) => { x.fillStyle = "#8d8aa0"; x.font = "500 17px MO, monospace"; x.fillText(k.toUpperCase(), 70 + i * 190, 376); x.fillStyle = "#eceaf4"; x.font = "700 30px MO, monospace"; x.fillText(v, 70 + i * 190, 414); });
   x.fillStyle = "#eceaf4"; x.font = "800 40px MS, sans-serif"; x.fillText("Trade in public.", 70, 545); x.fillStyle = "#9d94ff"; x.fillText("Hold in the dark.", 420, 545);
   x.fillStyle = "#56536a"; x.font = "500 17px MO, monospace"; x.fillText("read from chain " + new Date(j.t).toISOString().slice(0, 16).replace("T", " ") + " utc", 70, 590);
