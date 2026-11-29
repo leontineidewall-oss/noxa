@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>scan · NOXA</title>
+<meta name="description" content="Paste any Solana wallet and see everything a tracker reads about it right now: every bag, its size, how often it moves, who funded it.">
+<meta name="theme-color" content="#040406">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="scan · NOXA"><meta property="og:description" content="Paste any Solana wallet and see everything a tracker reads about it right now: every bag, its size, how often it moves, who funded it."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="scan · NOXA"><meta name="twitter:description" content="Paste any Solana wallet and see everything a tracker reads about it right now: every bag, its size, how often it moves, who funded it."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/noxa.css">
+</head><body>
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<header class="top"><a class="wm" href="/"><span data-mark></span>NOXA</a>
+<nav class="links"><a href="/">Home</a><a href="/app">Dark wallet</a><a href="/scan">Scan</a><a href="/pool">Pool</a><a href="/docs">Docs</a></nav>
+<div class="r"><button class="pill hide-s" data-reveal title="show the amounts on this page"><i></i><span>reveal</span></button><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
+<main>
+<section class="pagehd"><div class="wrap">
+  <div class="eyb"><b>the floodlight</b> read only · nothing to sign</div>
+  <h1 class="hd">What trackers<br><em>see about you.</em></h1>
+  <p class="lede">Straight from chain, right now. This is the receipt every bot, copy-trader and stranger can already read.</p>
+  <form class="inp" id="f" style="margin-top:28px;max-width:720px"><input id="addr" placeholder="any solana wallet address" aria-label="wallet address" spellcheck="false" autocomplete="off"><button class="btn v" id="go">scan</button><button type="button" class="btn" id="mine">mine</button></form>
+  <div class="hint" id="st" style="margin-top:12px">paste a wallet, or connect yours.</div>
+</div></section>
+<section class="wrap scanres" id="res" style="padding-bottom:110px">
+  <div class="card verdict"><div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(236,234,244,.08)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#c9c3ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 400"/></svg><b><span id="sc">—</span></b></div>
+    <div><div class="k" id="who">—</div><div class="lvl" id="lvl">—</div><p id="why">—</p></div>
+    <div style="display:grid;gap:8px"><a class="btn v" href="/app">Take it dark</a><button class="btn" id="card">save the card</button><button class="btn sm" id="share">copy link</button></div></div>
+  <div class="cells c8" style="margin-top:18px">
+    <div><div class="k">on show</div><div class="val" id="c1">—</div><div class="sub">priced value</div></div>
+    <div><div class="k">sol</div><div class="val" id="c2">—</div><div class="sub" id="c2s">—</div></div>
+    <div><div class="k">bags</div><div class="val" id="c3">—</div><div class="sub" id="c3s">—</div></div>
+    <div><div class="k">biggest bag</div><div class="val" id="c4">—</div><div class="sub" id="c4s">—</div></div>
+    <div><div class="k">moves · 24h</div><div class="val" id="c5">—</div><div class="sub">transactions</div></div>
+    <div><div class="k">moves · 7d</div><div class="val" id="c6">—</div><div class="sub" id="c6s">transactions</div></div>
+    <div><div class="k">first seen</div><div class="val" id="c7">—</div><div class="sub" id="c7s">—</div></div>
+    <div><div class="k">first funder</div><div class="val" id="c8">—</div><div class="sub" id="c8s">who paid for it first</div></div>
+  </div>
+  <div class="card" style="margin-top:18px;padding:8px 10px;overflow-x:auto"><table class="tbl"><thead><tr><th>coin</th><th class="r">held</th><th class="r">trackers see</th><th class="r hide-s">with noxa</th></tr></thead><tbody id="bags"></tbody></table></div>
+  <p class="hint" style="margin-top:14px">value uses the most liquid DexScreener pair per coin. coins with no price show "—" and aren't counted.</p>
+</section>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:16px"><span data-mark></span>NOXA</a><span>The dark pool for Solana.</span><span class="sp"><a href="/app">dark wallet</a><a href="/scan">scan</a><a href="/pool">pool</a><a href="/docs">docs</a></span></div></footer>
+</main>
+<script src="/assets/js/core.js"></script><script src="/assets/js/pool.js"></script><script src="/assets/js/scan.js"></script>
+</body></html>

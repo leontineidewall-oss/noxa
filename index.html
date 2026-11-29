@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOXA · the dark pool for Solana</title>
+<meta name="description" content="Trade in public. Hold in the dark. NOXA keeps your memecoin bags inside Solana Privacy Rings: wallets stay public, sizes don't.">
+<meta name="theme-color" content="#040406">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="NOXA · the dark pool for Solana"><meta property="og:description" content="Trade in public. Hold in the dark. NOXA keeps your memecoin bags inside Solana Privacy Rings: wallets stay public, sizes don't."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NOXA · the dark pool for Solana"><meta name="twitter:description" content="Trade in public. Hold in the dark. NOXA keeps your memecoin bags inside Solana Privacy Rings: wallets stay public, sizes don't."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/noxa.css">
+</head><body class="film">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<div id="intro" aria-hidden="true"><div class="cap"><div class="big">NO<span class="dk">XA</span></div><div class="tl2">trade in public · hold in the dark</div><button class="btn v" data-enter>enter the pool</button></div><button class="btn sm skip" data-skip>skip</button></div>
+<header class="top"><a class="wm" href="/"><span data-mark></span>NOXA</a>
+<nav class="links"><a href="/">Home</a><a href="/app">Dark wallet</a><a href="/scan">Scan</a><a href="/pool">Pool</a><a href="/docs">Docs</a></nav>
+<div class="r"><button class="pill hide-s" data-reveal title="show the amounts on this page"><i></i><span>reveal</span></button><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <span class="live"><span class="dot" id="hdot"></span><span id="hlive">reading the ring…</span></span>
+  <h1>The dark pool<br>for <span class="dk">Solana.</span></h1>
+  <p class="tag2">Trade in public. <em>Hold in the dark.</em></p>
+  <p class="lede">Every bag you hold is on show: size, entry, every move. NOXA puts it inside <b>Solana Privacy Rings</b>. Your wallet still trades in public. <b>Your size goes dark.</b></p>
+  <div class="cta"><a class="btn v" href="/app">Open your dark wallet</a><a class="btn" href="/scan">See what trackers see →</a></div>
+  <div class="cells" id="hstats">
+    <div><div class="k">ring txs · 1h</div><div class="val" id="s1">—</div><div class="sub">private transactions</div></div>
+    <div><div class="k">ring txs · 24h</div><div class="val" id="s2">—</div><div class="sub">read from chain</div></div>
+    <div><div class="k">slot</div><div class="val" id="s3">—</div><div class="sub">solana mainnet</div></div>
+    <div><div class="k">sol</div><div class="val" id="s4">—</div><div class="sub">price now</div></div>
+  </div>
+  <div class="scrollcue">scroll · or press / for the terminal</div>
+</div></section>
+
+<section class="sec" data-shot="low" id="lit"><div class="wrap">
+  <div class="eyb"><b>01</b> lit vs dark</div>
+  <h2 class="hd rv">Same trade.<br><em>Two receipts.</em></h2>
+  <p class="lede rv">On a normal swap the whole market reads your receipt. In the pool, they read the envelope.</p>
+  <div class="rcpts">
+    <div class="card rcpt lit rv"><span class="stamp">ON SHOW</span><h3>In the light</h3><p>a normal wallet, after one buy</p>
+      <div class="ln2"><span>wallet</span><span class="tag pub">public</span></div><div class="ln2"><span>coin</span><span class="tag pub">public</span></div><div class="ln2"><span>size</span><span class="tag warn">public</span></div><div class="ln2"><span>every bag you hold</span><span class="tag warn">public</span></div><div class="ln2"><span>where it goes next</span><span class="tag warn">public</span></div><div class="ln2"><span>who can copy it</span><span class="tag warn">everyone</span></div></div>
+    <div class="card rcpt dark rv"><span class="stamp">SEALED</span><h3>In the dark</h3><p>the same wallet, holding through NOXA</p>
+      <div class="ln2"><span>wallet</span><span class="tag pub">public</span></div><div class="ln2"><span>coin, going in</span><span class="tag pub">public</span></div><div class="ln2"><span>size held</span><span class="tag hid">sealed</span></div><div class="ln2"><span>bags inside</span><span class="tag hid">sealed</span></div><div class="ln2"><span>moves inside the pool</span><span class="tag hid">sealed</span></div><div class="ln2"><span>who can read it</span><span class="tag hid">your viewing key</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" data-shot="deep" id="how"><div class="wrap">
+  <div class="eyb"><b>02</b> how it works</div>
+  <h2 class="hd rv">Three moves.<br><em>That's the pool.</em></h2>
+  <div class="steps">
+    <div class="card step rv"><span class="n">01 · shield</span><h3>Hold dark</h3><p>Send a coin from your wallet into the pool. From here, your balance is a sealed note only your key opens.</p>
+      <svg viewBox="0 0 300 84"><rect x="6" y="30" width="80" height="24" rx="5" fill="none" stroke="#bdb9cc" stroke-opacity=".5"/><text x="46" y="46" fill="#bdb9cc" font-family="MO" font-size="10" text-anchor="middle">wallet</text><path d="M92 42h110" stroke="#9d94ff" stroke-dasharray="3 4"/><circle cx="250" cy="42" r="30" fill="none" stroke="#9d94ff" stroke-width="7"/><path d="M250 12a30 30 0 0 0 0 60" fill="none" stroke="#f1efff" stroke-width="7"/></svg>
+      <div class="tags"><div>the deposit<span class="tag pub">public</span></div><div>the balance after<span class="tag hid">sealed</span></div></div></div>
+    <div class="card step rv"><span class="n">02 · seal</span><h3>Move dark</h3><p>Send inside the pool, wallet to dark wallet. A zero-knowledge proof says it adds up. Nobody sees how much.</p>
+      <svg viewBox="0 0 300 84"><circle cx="60" cy="42" r="24" fill="none" stroke="#9d94ff" stroke-width="6"/><circle cx="240" cy="42" r="24" fill="none" stroke="#9d94ff" stroke-width="6"/><path d="M92 42h116" stroke="#c9c3ff" stroke-dasharray="2 5"/><rect x="132" y="32" width="36" height="20" rx="4" fill="rgba(157,148,255,.15)" stroke="#9d94ff"/><text x="150" y="46" fill="#c9c3ff" font-family="MO" font-size="9" text-anchor="middle">zk</text></svg>
+      <div class="tags"><div>that a move happened<span class="tag pub">public</span></div><div>how much, which coin<span class="tag hid">sealed</span></div></div></div>
+    <div class="card step rv"><span class="n">03 · unshield</span><h3>Step out</h3><p>Take a coin out of the pool to any wallet, whenever you want. Coming out is public, like going in.</p>
+      <svg viewBox="0 0 300 84"><circle cx="50" cy="42" r="30" fill="none" stroke="#9d94ff" stroke-width="7"/><path d="M50 12a30 30 0 0 0 0 60" fill="none" stroke="#f1efff" stroke-width="7"/><path d="M98 42h110" stroke="#bdb9cc" stroke-opacity=".7" stroke-dasharray="3 4"/><rect x="214" y="30" width="80" height="24" rx="5" fill="none" stroke="#bdb9cc" stroke-opacity=".5"/><text x="254" y="46" fill="#bdb9cc" font-family="MO" font-size="10" text-anchor="middle">wallet</text></svg>
+      <div class="tags"><div>the withdrawal<span class="tag pub">public</span></div><div>what's still inside<span class="tag hid">sealed</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" data-shot="surface" id="lantern"><div class="wrap split">
+  <div><div class="eyb"><b>03</b> the viewing key</div>
+  <h2 class="hd rv">Only your key<br><em>is a lantern.</em></h2>
+  <p class="lede rv">Type a size and seal it. It's encrypted right here, in this tab, with a key that never leaves it. Then hold your cursor over the ledger.</p>
+  <div class="sealer rv"><div class="inp" style="flex:1"><input id="sealin" maxlength="40" placeholder="a size, a coin, anything" aria-label="something to seal"></div><button class="btn v" id="sealbtn">seal it</button></div></div>
+  <div class="card lantern rv" id="lan"><div class="k" style="margin-bottom:10px">the ledger, as the market reads it</div>
+    <div class="rows" id="lrows"><div class="empty">nothing sealed yet. type something and seal it.</div></div>
+    <div class="lay2" id="lrows2"></div><div class="glow"></div></div>
+</div></section>
+
+<section class="sec" data-shot="low" id="exposure"><div class="wrap split">
+  <div><div class="eyb"><b>04</b> the floodlight</div>
+  <h2 class="hd rv">How lit<br><em>is your wallet?</em></h2>
+  <p class="lede rv">Paste any wallet. NOXA shows everything a tracker reads about it right now, straight from chain: every bag, its size, how often it moves, and who paid for it first.</p></div>
+  <div class="card rv" style="padding:22px"><div class="k">any solana wallet</div><form class="inp" id="expf" style="margin-top:10px"><input id="expin" placeholder="wallet address" aria-label="wallet address" spellcheck="false" autocomplete="off"><button class="btn v">scan</button></form>
+  <p class="dim" style="font-size:13px;margin:12px 0 0">read only. nothing to sign. <u data-use-mine style="cursor:pointer">use my wallet</u></p></div>
+</div></section>
+
+<section class="sec" data-shot="pool" id="live"><div class="wrap">
+  <div class="eyb"><b>05</b> the pool, live</div>
+  <h2 class="hd rv">Ripples,<br><em>not receipts.</em></h2>
+  <p class="lede rv">Every ripple out there is a real private transaction on the ring program. You can see that something moved. That's all anyone can see.</p>
+  <div class="split" style="margin-top:40px;align-items:stretch">
+    <div class="card rv" style="padding:20px"><div class="k">ring transactions per hour · last 24h</div><div class="bars" id="hbars"></div><div class="axis"><span>24h ago</span><span>now</span></div></div>
+    <div class="card rv" style="padding:20px"><div class="k">latest · amounts sealed</div><div class="feed" id="hfeed"><div class="empty">reading the ring…</div></div><a class="btn sm" href="/pool" style="margin-top:14px">open the pool →</a></div>
+  </div>
+</div></section>
+
+<section class="sec" data-shot="deep" id="visible"><div class="wrap">
+  <div class="eyb"><b>06</b> plain truth</div>
+  <h2 class="hd rv">What anyone sees.<br><em>What only you see.</em></h2>
+  <div class="card rv" style="margin-top:40px;padding:8px 10px;overflow-x:auto"><table class="tbl"><thead><tr><th></th><th>trackers</th><th>you, with your key</th></tr></thead><tbody>
+    <tr><td>your wallet address</td><td><span class="tag pub">yes</span></td><td><span class="tag pub">yes</span></td></tr>
+    <tr><td>coins going in and out</td><td><span class="tag pub">yes</span></td><td><span class="tag pub">yes</span></td></tr>
+    <tr><td>how much you hold inside</td><td><span class="tag hid">no</span></td><td><span class="tag pub">yes</span></td></tr>
+    <tr><td>which bags you hold inside</td><td><span class="tag hid">no</span></td><td><span class="tag pub">yes</span></td></tr>
+    <tr><td>amounts you send inside</td><td><span class="tag hid">no</span></td><td><span class="tag pub">yes</span></td></tr>
+    <tr><td>that the pool was used</td><td><span class="tag pub">yes</span></td><td><span class="tag pub">yes</span></td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="sec" data-shot="low" id="limits"><div class="wrap">
+  <div class="eyb"><b>07</b> limits</div>
+  <h2 class="hd rv">Dark means your size.<br><span class="dk">Not your name.</span></h2>
+  <div class="cant">
+    <div class="card rv"><h4>Wallets stay public</h4><p>The pool hides amounts and balances. Your address, and the fact that you used the pool, are still on chain.</p></div>
+    <div class="card rv"><h4>The edges are lit</h4><p>Going in and stepping out are public transactions. Put 10 in and take 10 out a minute later, and anyone can do that math.</p></div>
+    <div class="card rv"><h4>Your key is the lantern</h4><p>It's made from one wallet signature, in your tab. Lose the wallet and you lose the key. NOXA can't recover it, by design.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" data-shot="deep" id="faq"><div class="wrap">
+  <div class="eyb"><b>08</b> questions</div>
+  <h2 class="hd rv">Asked in<br><em>the dark.</em></h2>
+  <div class="faq rv">
+    <details><summary>What is NOXA, in one line?</summary><p>A dark pool for Solana memecoins: you keep trading in public, but what you hold sits inside Solana Privacy Rings, where sizes are sealed and only your viewing key can read them.</p></details>
+    <details><summary>What are Solana Privacy Rings?</summary><p>A privacy program on Solana from Helius. Coins go in (shield), move inside with zero-knowledge proofs (seal), and come out (unshield). NOXA is the wallet and the window on top of it.</p></details>
+    <details><summary>Does NOXA ever hold my coins?</summary><p>No. Your coins sit in the ring program, and only your keys can move them. NOXA has no server wallet and never sees a key.</p></details>
+    <details><summary>Where do my keys come from?</summary><p>Your wallet signs one message. Your dark wallet's keys are derived from that signature in your browser tab. They're never stored and never sent anywhere.</p></details>
+    <details><summary>Is this a mixer?</summary><p>No. Your wallet is still public, and so are the deposits and withdrawals. What goes dark is the size of what you hold and what you move inside the pool.</p></details>
+    <details><summary>What does it cost?</summary><p>Normal Solana network fees, plus whatever the ring program charges. NOXA adds nothing on top.</p></details>
+  </div>
+</div></section>
+
+<section class="outro" data-shot="surface"><div class="wrap">
+  <h2 class="hd rv">Trade in public.<br><em>Hold in the dark.</em></h2>
+  <div class="cta rv"><a class="btn v" href="/app">Open your dark wallet</a><a class="btn" href="/docs">Read the manual</a></div>
+</div></section>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:16px"><span data-mark></span>NOXA</a><span>The dark pool for Solana.</span><span class="sp"><a href="/app">dark wallet</a><a href="/scan">scan</a><a href="/pool">pool</a><a href="/docs">docs</a></span></div></footer>
+</main>
+<script src="/assets/js/core.js"></script><script src="/assets/js/pool.js"></script><script src="/assets/js/home.js"></script>
+</body></html>

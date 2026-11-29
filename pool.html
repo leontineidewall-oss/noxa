@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pool · NOXA</title>
+<meta name="description" content="The ring, live: every private transaction on Solana Privacy Rings, as ripples. You can see that something moved. That's all.">
+<meta name="theme-color" content="#040406">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="pool · NOXA"><meta property="og:description" content="The ring, live: every private transaction on Solana Privacy Rings, as ripples. You can see that something moved. That's all."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="pool · NOXA"><meta name="twitter:description" content="The ring, live: every private transaction on Solana Privacy Rings, as ripples. You can see that something moved. That's all."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/noxa.css">
+</head><body>
+<canvas id="world" aria-hidden="true"></canvas>
+<header class="top"><a class="wm" href="/"><span data-mark></span>NOXA</a>
+<nav class="links"><a href="/">Home</a><a href="/app">Dark wallet</a><a href="/scan">Scan</a><a href="/pool">Pool</a><a href="/docs">Docs</a></nav>
+<div class="r"><button class="pill hide-s" data-reveal title="show the amounts on this page"><i></i><span>reveal</span></button><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
+<main>
+<section class="pagehd" style="min-height:62vh"><div class="wrap">
+  <div class="eyb"><b>the pool</b> <span class="dot" id="ldot"></span> <span id="ltxt">reading the ring…</span></div>
+  <h1 class="hd">Something moved.<br><em>That's all.</em></h1>
+  <p class="lede">Each ripple is a real transaction on the Solana Privacy Rings program, read from chain every 30 seconds. Tap the water to drop your own.</p>
+</div></section>
+<section class="wrap" style="padding-bottom:110px">
+  <div class="cells">
+    <div><div class="k">last hour</div><div class="val v" id="p1">—</div><div class="sub">private transactions</div></div>
+    <div><div class="k">last 24h</div><div class="val" id="p2">—</div><div class="sub" id="p2s">read from chain</div></div>
+    <div><div class="k">busiest hour</div><div class="val" id="p3">—</div><div class="sub" id="p3s">—</div></div>
+    <div><div class="k">slot</div><div class="val" id="p4">—</div><div class="sub" id="p4s">—</div></div>
+  </div>
+  <div class="split" style="margin-top:18px;align-items:stretch">
+    <div class="card" style="padding:20px"><div class="k">per hour · last 24h</div><div class="bars" id="bars" style="height:200px"></div><div class="axis"><span>24h ago</span><span>12h</span><span>now</span></div></div>
+    <div class="card" style="padding:20px"><div class="k">latest · amounts sealed</div><div class="feed" id="feed"><div class="empty">reading the ring…</div></div></div>
+  </div>
+  <div class="card" style="margin-top:18px;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div><div class="k">ring program</div><div class="mono" style="font-size:13.5px;word-break:break-all;margin-top:4px" id="prog">—</div></div><span style="margin-left:auto;display:flex;gap:8px"><button class="btn sm" id="cp">copy</button><a class="btn sm" id="sol" target="_blank" rel="noopener">solscan ↗</a></span></div>
+</section>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:16px"><span data-mark></span>NOXA</a><span>The dark pool for Solana.</span><span class="sp"><a href="/app">dark wallet</a><a href="/scan">scan</a><a href="/pool">pool</a><a href="/docs">docs</a></span></div></footer>
+</main>
+<script src="/assets/js/core.js"></script><script src="/assets/js/pool.js"></script><script src="/assets/js/live.js"></script>
+</body></html>

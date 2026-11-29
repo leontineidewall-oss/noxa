@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>docs · NOXA</title>
+<meta name="description" content="NOXA(7): the dark pool for Solana. How it works, what's hidden, what isn't, and the API.">
+<meta name="theme-color" content="#040406">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="docs · NOXA"><meta property="og:description" content="NOXA(7): the dark pool for Solana. How it works, what's hidden, what isn't, and the API."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="docs · NOXA"><meta name="twitter:description" content="NOXA(7): the dark pool for Solana. How it works, what's hidden, what isn't, and the API."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms8.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/mo4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/noxa.css">
+</head><body>
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+<header class="top"><a class="wm" href="/"><span data-mark></span>NOXA</a>
+<nav class="links"><a href="/">Home</a><a href="/app">Dark wallet</a><a href="/scan">Scan</a><a href="/pool">Pool</a><a href="/docs">Docs</a></nav>
+<div class="r"><button class="pill hide-s" data-reveal title="show the amounts on this page"><i></i><span>reveal</span></button><button class="ib" data-sound aria-label="sound" title="sound">♪</button><button class="btn sm v" data-wallet>connect</button></div><div class="prog"></div></header>
+<main>
+<section class="pagehd"><div class="wrap"><div class="eyb"><b>NOXA(7)</b> the manual</div><h1 class="hd">The dark pool,<br><em>plainly.</em></h1></div></section>
+<section class="wrap man">
+<nav><a href="#name">name</a><a href="#synopsis">synopsis</a><a href="#moves">the moves</a><a href="#keys">keys</a><a href="#hidden">hidden / not</a><a href="#limits">limits</a><a href="#unproven">not proven yet</a><a href="#api">api</a><a href="#terminal">terminal</a></nav>
+<article>
+<h2 id="name">name</h2><p><b>noxa</b> — the dark pool for Solana. Trade in public. Hold in the dark.</p>
+<h2 id="synopsis">synopsis</h2><p>Your wallet keeps trading in the light. The bags you want held quietly go into <b>Solana Privacy Rings</b>, a privacy program on Solana from Helius. Inside, balances are sealed notes and transfers carry zero-knowledge proofs. NOXA is the wallet and the window on top: it makes your dark wallet, moves coins in and out, and shows you what the market can read about you.</p>
+<pre>  <span class="v">public wallet</span>                      <span class="v">the ring</span>                      <span class="v">any wallet</span>
+  ┌───────────┐   hold dark (public)   ┌─────────────────┐   step out (public)   ┌───────────┐
+  │  you      │ ─────────────────────▶ │  sealed notes   │ ────────────────────▶ │  you/them │
+  └───────────┘                        │  ◐ ◐ ◐ ◐ ◐ ◐    │                       └───────────┘
+                                       │  move dark:     │
+                                       │  amount sealed, │
+                                       │  zk proof       │
+                                       └─────────────────┘
+  program  ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW</pre>
+<h2 id="moves">the moves</h2><ul>
+<li><b>hold dark</b> (shield) — coin goes from your wallet into the ring. The deposit is public. The balance after is sealed.</li>
+<li><b>move dark</b> (seal) — send inside the ring to another dark wallet. The amount and coin are sealed. The receiver must have opened their receive door (registered).</li>
+<li><b>step out</b> (unshield) — coin leaves the ring to any public wallet. The withdrawal is public.</li></ul>
+<h2 id="keys">keys</h2><p>Your wallet signs one fixed message. The dark wallet's keys are derived from that signature with SHA-256, in your browser tab. They are never stored and never sent; close the tab and sign again to get the same keys back. The viewing key fingerprint on <a href="/app">/app</a> is the first 8 bytes of a hash of it, so you can check it's the same key each time.</p>
+<h2 id="hidden">hidden / not</h2><pre>  on chain, for everyone        sealed, for your key only
+  ─────────────────────────     ──────────────────────────
+  your wallet address           how much you hold inside
+  deposits and withdrawals      which coins you hold inside
+  that the ring was used        amounts you send inside
+  the ring program's activity   who you send to inside</pre>
+<h2 id="limits">limits</h2><ul><li>Dark means your size, not your name. Wallets stay public.</li><li>The edges are lit. Equal amounts in and out close together can be matched by anyone. Hold for a while; step out in different sizes.</li><li>Lose the wallet, lose the key. NOXA has no copy, by design.</li><li>NOXA never holds coins, has no server wallet, and never sees a key.</li></ul>
+<h2 id="unproven">not proven yet</h2><ul><li>Solana Privacy Rings is young. Its audits, its limits per coin, and which tokens it accepts are set by Helius, not by NOXA. Check them before holding anything you can't lose.</li><li>The privacy you get depends on how many people use the ring. A quiet pool hides less.</li><li>The ring connection in this build: see the status line on <a href="/app">/app</a>. If it says it isn't installed, no private action can be sent from this site.</li></ul>
+<h2 id="api">api</h2><p>One endpoint, read only, cached a few seconds. No keys.</p><pre><span class="v">GET</span>  /api/noxa?action=config          program, network, sol price
+<span class="v">GET</span>  /api/noxa?action=price           sol price
+<span class="v">GET</span>  /api/noxa?action=pool            ring txs in the last hour and 24h, per hour, latest 12, slot
+<span class="v">GET</span>  /api/noxa?action=scan&addr=…     what anyone can read about a wallet: sol, bags, value,
+                                   moves 24h/7d, first seen, first funder, a 0–100 score
+<span class="v">POST</span> /api/noxa?action=rpc             an allow-listed solana rpc proxy for the ring client</pre>
+<p>The score adds up money on show (up to 40), priced bags (up to 20), moves in the last week (up to 25), a known first funder (10) and a known first-seen date (5). Levels: dim under 20, visible, lit up from 45, floodlit from 70.</p>
+<h2 id="terminal">terminal</h2><p>Press <code>/</code> on any page. Try <code>scan &lt;wallet&gt;</code>, <code>pool</code>, <code>price</code>, <code>reveal</code>, <code>open app</code>, <code>help</code>.</p>
+</article></section>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:16px"><span data-mark></span>NOXA</a><span>The dark pool for Solana.</span><span class="sp"><a href="/app">dark wallet</a><a href="/scan">scan</a><a href="/pool">pool</a><a href="/docs">docs</a></span></div></footer>
+</main>
+<script src="/assets/js/core.js"></script><script src="/assets/js/pool.js"></script><script>NOXA.boot("docs");NoxaPool.mount(document.getElementById("world"),{shot:"deep"});</script>
+</body></html>
