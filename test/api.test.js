@@ -23,5 +23,11 @@ const call = (qs, method, body) => new Promise(res => { const out = { statusCode
   r = await call("action=rpc", "POST", { method: "requestAirdrop", params: [] }); t(r.code === 403, "rpc proxy refuses other methods");
   r = await call("action=rpc"); t(r.code === 405, "rpc needs POST");
   r = await call("action=nope"); t(r.code === 400, "unknown action");
+  // a free rpc that refuses token lookups everywhere: the scan still answers, honestly blind on coins
+  const real = global.fetch; let hits = [];
+  global.fetch = async (url, o) => { if (o && o.body && /getTokenAccountsByOwner/.test(o.body)) { hits.push(url); return { ok: false, status: 403, json: async () => ({ error: { code: -32602, message: "Request blocked" } }) }; } return real(url, o); };
+  r = await call("action=scan&addr=" + M.FUNDER); t(r.code === 200 && r.body.bagsBlind === true && r.body.bagCount === null && r.body.sol === 0 && r.body.bags.length === 0, "scan: blocked token lookups go blind, not broken");
+  t(new Set(hits).size === 2, "rpc: a refusal moves on to the next endpoint");
+  global.fetch = real;
   console.log(ok + " pass, " + bad + " fail"); process.exit(bad ? 1 : 0);
 })();
